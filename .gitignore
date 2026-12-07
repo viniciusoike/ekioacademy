@@ -1,13 +1,18 @@
-# Quarto
-_site/
-_site-pt/
-.quarto/
-# Generated HTML files (but keep include templates)
+# Quarto build output
 /_site/
 /_site-pt/
 /_combined/
+/.quarto/
+dist/
 
-# Content archive (ignore old content being adapted)
+# Knitr intermediates. Computed results live in /_freeze, which IS tracked
+# so Netlify renders without R.
+**/*.knit.md
+**/*_cache/
+**/index_files/
+**/*.quarto_ipynb
+
+# Content archive (old content being adapted, kept local)
 content-archive/
 
 # R
@@ -15,8 +20,8 @@ content-archive/
 .Rhistory
 .RData
 .Ruserdata
-# renv removed - using direct package management
 *.Rproj
+/Rplots.pdf
 
 # OS
 .DS_Store
@@ -37,12 +42,7 @@ node_modules/
 .env
 .env.local
 
-# Build outputs
-_combined/
-dist/
-/.quarto/
-
-**/*.quarto_ipynb
-
-# Playwright screenshots
+# Agent tool state
+.omx-state-locks/
+.omx-state-locks.identity.json
 .playwright-mcp/
