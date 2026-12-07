@@ -5,31 +5,9 @@ page-layout: full
 
 ::: {.page-intro}
 # Livros
-
-O Guia de sobrevivência está disponível em formato web. Outros livros estão em preparação.
 :::
 
 ::: {.wrap .tiles .tiles-2 .offer-list}
-::: {.offer #r-para-economia-urbana}
-![](static/images/art/livro-r-para-economia-urbana.webp){fig-alt=""}
-
-## R para economia urbana
-
-Como medir preços, densidade e acesso nas cidades brasileiras com R.
-
-[Em preparação]{.tile-meta}
-:::
-
-::: {.offer #guia-de-dados-brasileiros}
-![](static/images/art/livro-guia-de-dados.webp){fig-alt=""}
-
-## Guia de dados brasileiros
-
-Onde estão os dados públicos do Brasil e como importá-los no R.
-
-[Em preparação]{.tile-meta}
-:::
-
 ::: {.offer #guia-ia-para-r}
 [![](static/images/art/livro-ia-para-r.webp){fig-alt="Capa do Guia de sobrevivência: IA para usuários de R"}](https://academy.ekio.io/livros/ia-para-r/)
 
