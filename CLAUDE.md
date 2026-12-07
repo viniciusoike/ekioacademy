@@ -4,7 +4,7 @@ Site de ensino da EKIO, em português. Quarto + Netlify.
 
 ## Seções
 
-Tutoriais (`tutorials/`), Gráficos (`weekly-charts/charts/`), Blog (`blog/posts/`), Cursos e Livros (em preparação). Thumbnails ausentes estão na issue #12. Sem inglês, sem preços, sem ofertas que não existem.
+Tutoriais (`tutorials/`), Gráficos (`weekly-charts/charts/`), Blog (`blog/posts/`), Cursos (em preparação) e Livros. Thumbnails ausentes estão na issue #12. Sem inglês, sem preços, sem ofertas que não existem.
 
 ## Identidade visual
 

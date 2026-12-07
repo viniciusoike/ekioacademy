@@ -6,7 +6,7 @@ page-layout: full
 ::: {.page-intro}
 # Livros
 
-Os livros estão em preparação e serão publicados abertos, em formato web.
+O Guia de sobrevivência está disponível em formato web. Outros livros estão em preparação.
 :::
 
 ::: {.wrap .tiles .tiles-2 .offer-list}
@@ -31,12 +31,12 @@ Onde estão os dados públicos do Brasil e como importá-los no R.
 :::
 
 ::: {.offer #guia-ia-para-r}
-![](static/images/art/secao-livros.webp){fig-alt=""}
+[![](static/images/art/livro-ia-para-r.webp){fig-alt="Capa do Guia de sobrevivência: IA para usuários de R"}](https://academy.ekio.io/livros/ia-para-r/)
 
-## Guia de sobrevivência: IA para usuários de R
+## [Guia de sobrevivência: IA para usuários de R](https://academy.ekio.io/livros/ia-para-r/)
 
 Assistentes, agentes, MCPs e skills para quem programa em R, e o que eu uso hoje.
 
-[Em preparação]{.tile-meta}
+[Leia o livro](https://academy.ekio.io/livros/ia-para-r/){.tile-meta}
 :::
 :::
