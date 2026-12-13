@@ -42,7 +42,7 @@ listing:
 ::: {.page-intro}
 # Tutoriais
 
-Passo a passo em R, do dado bruto ao gráfico final, sempre com dados brasileiros.
+Passo a passo em R, do dado bruto ao gráfico final, com dados brasileiros sempre que possível.
 :::
 
 ::: {.wrap .block-tight}
