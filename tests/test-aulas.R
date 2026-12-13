@@ -86,6 +86,28 @@ test_that("a file without front matter is reported, not skipped", {
   expect_true(any(grepl("title", rules_in(c("Texto", "sem front matter")))))
 })
 
+test_that("a required field left empty is reported like a missing one", {
+  for (empty in c("image:", 'image: ""', "image: []", "image: ~")) {
+    lines <- lesson()
+    lines[startsWith(lines, "image:")] <- empty
+    expect_match(rules_in(lines), "sem image", info = empty)
+  }
+})
+
+test_that("a field with several values is reported, not an error", {
+  lines <- lesson()
+  lines[startsWith(lines, "image:")] <- "image: [a.png, b.png]"
+  expect_match(rules_in(lines), "image")
+})
+
+test_that("invalid YAML is reported and the other checks still run", {
+  lines <- lesson(code = "x %>% mean()")
+  lines[startsWith(lines, "title:")] <- "title: 'sem fim"
+  found <- rules_in(lines)
+  expect_true(any(grepl("YAML", found)))
+  expect_true(any(grepl("%>%", found, fixed = TRUE)))
+})
+
 # Exceptions -------------------------------------------------------------------
 
 test_that("a lesson can allow an idiom it teaches", {
@@ -122,6 +144,18 @@ test_that("absolute paths are reported in code", {
   expect_match(rules_in(lesson(code = "readRDS('~/dados.rds')")), "absoluto")
 })
 
+test_that("a Unix path is reported where a file is read or written", {
+  expect_match(rules_in(lesson(code = "readRDS('/tmp/a.rds')")), "absoluto")
+  expect_match(
+    rules_in(lesson(code = "readr::read_csv(file = '/Volumes/x/a.csv')")),
+    "absoluto"
+  )
+  expect_length(
+    rules_in(lesson(code = "stringr::str_detect(x, '/tmp/')")),
+    0
+  )
+})
+
 test_that("an Academy data address needs a file in dados/", {
   root <- withr::local_tempdir()
   url <- "https://academy.ekio.io/dados/cidades.csv"
@@ -130,6 +164,34 @@ test_that("an Academy data address needs a file in dados/", {
   dir.create(file.path(root, "dados"))
   file.create(file.path(root, "dados", "cidades.csv"))
   expect_length(rules_in(lesson(code = code), root), 0)
+})
+
+test_that("every data address on a line is checked", {
+  root <- withr::local_tempdir()
+  dir.create(file.path(root, "dados"))
+  file.create(file.path(root, "dados", "existe.csv"))
+  base <- "https://academy.ekio.io/dados/"
+  both <- sprintf("[a](%sexiste.csv) e [b](%sfalta.csv)", base, base)
+  expect_match(rules_in(lesson(body = both), root), "falta.csv")
+})
+
+test_that("punctuation around a data address is not part of the file name", {
+  root <- withr::local_tempdir()
+  dir.create(file.path(root, "dados"))
+  file.create(file.path(root, "dados", "existe.csv"))
+  file.create(file.path(root, "dados", "com espaço.csv"))
+  url <- "https://academy.ekio.io/dados/existe.csv"
+  for (text in c("<%s>", "Baixe %s.", "`%s`", "%s?v=2", "%s#topo", "(%s),")) {
+    body <- sprintf(text, url)
+    expect_length(rules_in(lesson(body = body), root), 0)
+  }
+  encoded <- "https://academy.ekio.io/dados/com%20espa%C3%A7o.csv"
+  expect_length(rules_in(lesson(body = encoded), root), 0)
+})
+
+test_that("the site publishes the data folder", {
+  config <- yaml::read_yaml(here::here("_quarto.yml"))
+  expect_true("dados/" %in% config$project$resources)
 })
 
 # Packages ---------------------------------------------------------------------
@@ -142,6 +204,26 @@ test_that("packages we left behind are reported however they are loaded", {
     rules_in(lesson(code = "import::from(stargazer, stargazer)")),
     "stargazer"
   )
+})
+
+test_that("a package is found by argument name and past comments", {
+  codes <- c(
+    "library(package = 'astsa')",
+    "library(package = astsa)",
+    "library(quietly = TRUE, astsa)",
+    "library(# séries de tempo\n  astsa)",
+    "requireNamespace(quietly = TRUE, package = 'astsa')",
+    "import::from(.from = astsa, sarima)"
+  )
+  for (code in codes) {
+    expect_match(rules_in(lesson(code = code)), "astsa", info = code)
+  }
+})
+
+test_that("a package chosen by a variable is ignored", {
+  code <- "library(pacote, character.only = TRUE)"
+  expect_length(rules_in(lesson(code = code)), 0)
+  expect_length(rules_in(lesson(code = "library()")), 0)
 })
 
 test_that("the advice names the replacement", {
