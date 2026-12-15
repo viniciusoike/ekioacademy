@@ -9,6 +9,8 @@ project:
   # pelo Quarto; a pasta entra explicitamente.
   resources:
     - static/images/
+    # Dados que as aulas leem de academy.ekio.io/dados/.
+    - dados/
 
 website:
   title: "Academy"

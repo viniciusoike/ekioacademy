@@ -1,0 +1,9 @@
+# Only the rewritten lessons use the lockfile. Everything below was rendered
+# before it existed and is served from _freeze/.
+assets/
+blog/
+weekly-charts/
+tutorials/data-visualization/
+tutorials/economics/
+tutorials/time-series/
+tutorials/tutorial-r/

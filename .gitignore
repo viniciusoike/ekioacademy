@@ -15,6 +15,9 @@ dist/
 # Content archive (old content being adapted, kept local)
 content-archive/
 
+# Planning notes, kept local because the repository is public
+/_drafts/
+
 # R
 .Rproj.user/
 .Rhistory
